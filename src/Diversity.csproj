@@ -1,0 +1,167 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    
+    <PropertyGroup>
+        <TargetFramework>net48</TargetFramework>
+        <LangVersion>9</LangVersion>
+        <DebugType>portable</DebugType>
+        <AnalysisLevel>latest</AnalysisLevel>
+        <RunAnalyzersDuringBuild>True</RunAnalyzersDuringBuild>
+        <RunAnalyzersDuringLiveAnalysis>True</RunAnalyzersDuringLiveAnalysis>
+        <ErrorReport>prompt</ErrorReport>
+    </PropertyGroup>
+    
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+      <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
+      <WarningLevel>9999</WarningLevel>
+      <NoWarn>1701;1702</NoWarn>
+      <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+      <Optimize>True</Optimize>
+    </PropertyGroup>
+    
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+      <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
+      <WarningLevel>9999</WarningLevel>
+      <NoWarn>1701;1702</NoWarn>
+      <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    </PropertyGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="copy /Y &quot;$(TargetPath)&quot; &quot;E:\games\Rain World\RainWorld_Data\StreamingAssets\mods\Diversity\plugins&quot;" />
+	</Target>
+
+	<ItemGroup>
+	  <Compile Remove="Diversity.Items\HookerPlantVineObject.cs" />
+	</ItemGroup>
+	
+    <ItemGroup>
+      <PackageReference Include="Aspose.PDF" Version="25.12.0" />
+      <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.0.0" />
+      <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+      <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+      <PackageReference Include="OpenXmlPowerTools" Version="4.5.3.2" />
+    </ItemGroup>
+	
+    <ItemGroup>
+      <Reference Include="0Harmony">
+        <HintPath>..\lib\0Harmony.dll</HintPath>
+      </Reference>
+      <Reference Include="Assembly-CSharp">
+        <HintPath>..\lib\Assembly-CSharp.dll</HintPath>
+      </Reference>
+      <Reference Include="Assembly-CSharp-firstpass">
+        <HintPath>..\lib\Assembly-CSharp-firstpass.dll</HintPath>
+      </Reference>
+      <Reference Include="BepInEx">
+        <HintPath>..\lib\BepInEx.dll</HintPath>
+      </Reference>
+      <Reference Include="BepInEx.Harmony">
+        <HintPath>..\lib\BepInEx.Harmony.dll</HintPath>
+      </Reference>
+      <Reference Include="BepInEx.Preloader">
+        <HintPath>..\lib\BepInEx.Preloader.dll</HintPath>
+      </Reference>
+      <Reference Include="Fisobs">
+        <HintPath>..\lib\Fisobs.dll</HintPath>
+      </Reference>
+      <Reference Include="HarmonyXInterop">
+        <HintPath>..\lib\HarmonyXInterop.dll</HintPath>
+      </Reference>
+      <Reference Include="HelpingHand">
+        <HintPath>..\..\..\games\Rain World\RainWorld_Data\StreamingAssets\mods\Helping_Hand\plugins\HelpingHand.dll</HintPath>
+      </Reference>
+      <Reference Include="HOOKS-Assembly-CSharp">
+        <HintPath>..\lib\HOOKS-Assembly-CSharp.dll</HintPath>
+      </Reference>
+      <Reference Include="Mono.Cecil">
+        <HintPath>..\lib\Mono.Cecil.dll</HintPath>
+      </Reference>
+      <Reference Include="Mono.Cecil.Mdb">
+        <HintPath>..\lib\Mono.Cecil.Mdb.dll</HintPath>
+      </Reference>
+      <Reference Include="Mono.Cecil.Pdb">
+        <HintPath>..\lib\Mono.Cecil.Pdb.dll</HintPath>
+      </Reference>
+      <Reference Include="Mono.Cecil.Rocks">
+        <HintPath>..\lib\Mono.Cecil.Rocks.dll</HintPath>
+      </Reference>
+      <Reference Include="Mono.Security">
+        <HintPath>..\lib\Mono.Security.dll</HintPath>
+      </Reference>
+      <Reference Include="MonoMod">
+        <HintPath>..\lib\MonoMod.dll</HintPath>
+      </Reference>
+      <Reference Include="MonoMod.Common">
+        <HintPath>..\lib\MonoMod.Common.dll</HintPath>
+      </Reference>
+      <Reference Include="MonoMod.RuntimeDetour">
+        <HintPath>..\lib\MonoMod.RuntimeDetour.dll</HintPath>
+      </Reference>
+      <Reference Include="MonoMod.Utils">
+        <HintPath>..\lib\MonoMod.Utils.dll</HintPath>
+      </Reference>
+      <Reference Include="netstandard">
+        <HintPath>..\lib\netstandard.dll</HintPath>
+      </Reference>
+      <Reference Include="Nutils">
+        <HintPath>..\lib\Nutils.dll</HintPath>
+      </Reference>
+      <Reference Include="Pom">
+        <HintPath>..\lib\Pom.dll</HintPath>
+      </Reference>
+      <Reference Include="RegionKit">
+        <HintPath>..\lib\RegionKit.dll</HintPath>
+      </Reference>
+      <Reference Include="Rewired_Core">
+        <HintPath>..\lib\Rewired_Core.dll</HintPath>
+      </Reference>
+      <Reference Include="SlugBase">
+        <HintPath>..\lib\SlugBase.dll</HintPath>
+      </Reference>
+      <Reference Include="System.Runtime.CompilerServices.VisualC">
+        <HintPath>..\lib\System.Runtime.CompilerServices.VisualC.dll</HintPath>
+      </Reference>
+      <Reference Include="TheOutsider">
+        <HintPath>..\lib\TheOutsider.dll</HintPath>
+      </Reference>
+      <Reference Include="Unity.Mathematics">
+        <HintPath>..\lib\Unity.Mathematics.dll</HintPath>
+      </Reference>
+      <Reference Include="UnityEngine">
+        <HintPath>..\lib\UnityEngine.dll</HintPath>
+      </Reference>
+      <Reference Include="UnityEngine.AudioModule">
+        <HintPath>..\lib\UnityEngine.AudioModule.dll</HintPath>
+      </Reference>
+      <Reference Include="UnityEngine.CoreModule">
+        <HintPath>..\lib\UnityEngine.CoreModule.dll</HintPath>
+      </Reference>
+      <Reference Include="UnityEngine.InputLegacyModule">
+        <HintPath>..\lib\UnityEngine.InputLegacyModule.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+    
+    <Target Name="GenerateMod" AfterTargets="PostBuildEvent">
+		<ItemGroup>
+			<RemovePlugins Include="../mod/plugins/*.dll" />
+		</ItemGroup>
+		<ItemGroup>
+			<CopyPlugins Include="$(TargetPath)" />
+		</ItemGroup>
+		
+        <Delete Files="@(RemovePlugins)" />
+        <Copy SourceFiles="@(CopyPlugins)" DestinationFolder="../mod/newest/plugins/" />
+    </Target>
+    
+    <ItemGroup>
+      <EditorConfigFiles Remove="E:\temporary files\TheDiversity\src\.editorconfig" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <None Include="E:\temporary files\TheDiversity\src\.editorconfig" />
+    </ItemGroup>
+    
+</Project>
